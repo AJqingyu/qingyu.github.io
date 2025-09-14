@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我 - 旅途印记</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+    <style>
+        /* 基础动画 */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* 图片悬停效果 */
+        .gallery-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                <i class="fa fa-paper-plane text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-primary">旅途印记</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="font-medium hover:text-primary transition-custom">首页</a>
+                <a href="articles.html" class="font-medium hover:text-primary transition-custom">旅行文章</a>
+                <a href="about.html" class="font-medium text-primary hover:text-primary/80 transition-custom">关于我</a>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-dark text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="index.html" class="font-medium py-2 hover:text-primary transition-custom">首页</a>
+                <a href="articles.html" class="font-medium py-2 hover:text-primary transition-custom">旅行文章</a>
+                <a href="about.html" class="font-medium text-primary py-2">关于我</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- 页面标题 -->
+        <section class="py-16 bg-primary/5">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">关于我</h1>
+                <p class="text-gray-600 max-w-2xl mx-auto">一个热爱旅行、摄影和分享的旅行者，用镜头和文字记录世界的美好</p>
+            </div>
+        </section>
+
+        <!-- 关于我内容 -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://picsum.photos/id/1062/800/1000" alt="博主照片" class="rounded-xl shadow-lg w-full h-auto object-cover fade-in">
+                    </div>
+                    <div class="fade-in">
+                        <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-6">你好，我是旅行者小明</h2>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            我是一名全职旅行者和摄影师，过去5年间，我走过了30多个国家，100多个城市。从繁华的大都市到偏远的乡村，从雪山之巅到深海之滨，每一次旅行都让我对世界有了新的认识。
+                        </p>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            我相信旅行不仅是看风景，更是一种生活方式和学习过程。通过旅行，我学会了不同的文化习俗，品尝了各地的特色美食，认识了许多有趣的人，这些经历都成为了我人生中宝贵的财富。
+                        </p>
+                        <p class="text-gray-700 mb-8 leading-relaxed">
+                            创办"旅途印记"这个博客，是为了记录我的旅行故事，分享实用的旅行技巧和攻略，希望能给同样热爱旅行的你带来一些灵感和帮助。如果你也有精彩的旅行故事，欢迎与我分享！
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#" class="flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-white rounded-lg transition-custom shadow-md hover:shadow-lg">
+                                <i class="fa fa-envelope-o"></i> 联系我
+                            </a>
+                            <a href="articles.html" class="flex items-center gap-2 px-6 py-3 bg-white hover:bg-gray-50 text-primary border border-primary rounded-lg transition-custom shadow-sm hover:shadow-md">
+                                <i class="fa fa-book"></i> 我的文章
+                            </a>
+                        </div>
+                        
+                        <div class="mt-8 flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-custom">
+                                <i class="fa fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-custom">
+                                <i class="fa fa-facebook"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-custom">
+                                <i class="fa fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-custom">
+                                <i class="fa fa-pinterest"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-primary hover:text-white transition-custom">
+                                <i class="fa fa-youtube-play"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 旅行统计 -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">我的旅行足迹</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">用数字记录我的旅行历程，每一步都是新的开始</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center p-6 bg-light rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-primary mb-2 counter" data-target="32">0</div>
+                        <p class="text-gray-600">访问国家</p>
+                    </div>
+                    <div class="text-center p-6 bg-light rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-primary mb-2 counter" data-target="128">0</div>
+                        <p class="text-gray-600">访问城市</p>
+                    </div>
+                    <div class="text-center p-6 bg-light rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-primary mb-2 counter" data-target="156">0</div>
+                        <p class="text-gray-600">旅行文章</p>
+                    </div>
+                    <div class="text-center p-6 bg-light rounded-xl shadow-sm">
+                        <div class="text-4xl font-bold text-primary mb-2 counter" data-target="5">0</div>
+                        <p class="text-gray-600">旅行年限</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 旅行照片集 -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">旅行瞬间</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">用镜头捕捉旅途中的美好瞬间，每一张照片都是一个故事</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1039/600/600" alt="山间湖泊" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1041/600/600" alt="海滩风景" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1042/600/600" alt="森林小径" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1043/600/600" alt="山脉景观" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1051/600/600" alt="城市建筑" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1053/600/600" alt="当地美食" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1057/600/600" alt="街头艺术" class="w-full h-64 object-cover">
+                    </div>
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-md">
+                        <img src="https://picsum.photos/id/1059/600/600" alt="城市夜景" class="w-full h-64 object-cover">
+                    </div>
+                </div>
+                
+                <div class="mt-10 text-center">
+                    <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                        查看更多照片 <i class="fa fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 读者留言 -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4">读者留言</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">来自世界各地读者的反馈和分享</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-light p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/id/1027/100/100" alt="读者头像" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">李小华</h4>
+                                <div class="text-yellow-400 text-sm">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"小明的旅行攻略非常实用，我按照他的建议去了巴厘岛，体验非常棒！特别是推荐的那家当地餐厅，简直是味蕾的盛宴。"</p>
+                    </div>
+                    
+                    <div class="bg-light p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/id/1012/100/100" alt="读者头像" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">王大山</h4>
+                                <div class="text-yellow-400 text-sm">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star-half-o"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"作为一名摄影爱好者，非常欣赏小明的照片风格。他的构图和色彩处理都很专业，给了我很多摄影灵感。"</p>
+                    </div>
+                    
+                    <div class="bg-light p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <img src="https://picsum.photos/id/1000/100/100" alt="读者头像" class="w-12 h-12 rounded-full object-cover mr-4">
+                            <div>
+                                <h4 class="font-bold">张雨晴</h4>
+                                <div class="text-yellow-400 text-sm">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">"每次阅读小明的旅行故事都让我有种身临其境的感觉，他的文字很有感染力。已经把这个博客推荐给了所有喜欢旅行的朋友！"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 订阅区域 -->
+        <section class="py-16 bg-primary">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold mb-4 text-white">获取最新旅行灵感</h2>
+                <p class="text-white/80 max-w-2xl mx-auto mb-8">订阅我的旅行通讯，获取独家旅行提示、目的地推荐和特别优惠</p>
+                
+                <form id="subscribe-form" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="输入你的邮箱地址" class="flex-grow px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-white/50">
+                    <button type="submit" class="bg-accent hover:bg-accent/90 text-white font-medium px-6 py-3 rounded-lg transition-custom whitespace-nowrap">
+                        立即订阅
+                    </button>
+                </form>
+                <p id="subscribe-message" class="mt-4 text-sm hidden"></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <i class="fa fa-paper-plane text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">旅途印记</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">记录每一段旅程，分享每一个故事，让旅行成为生活的一部分。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-primary transition-custom"><i class="fa fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-custom"><i class="fa fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-custom"><i class="fa fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-primary transition-custom"><i class="fa fa-pinterest text-xl"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">快速链接</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-primary transition-custom">首页</a></li>
+                        <li><a href="articles.html" class="text-gray-400 hover:text-primary transition-custom">旅行文章</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-primary transition-custom">关于我</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-custom">联系我</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-custom">隐私政策</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">热门目的地</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-custom">日本</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-custom">意大利</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-custom">泰国</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-custom">新西兰</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary transition-custom">冰岛</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-6">联系我</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-envelope-o text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">hello@lvyoublog.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">北京市朝阳区旅行大厦 1001 室</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2023 旅途印记 版权所有 | 用旅行记录生活</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuToggle.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // 数字计数器动画
+        document.addEventListener("DOMContentLoaded", function() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; // 动画速度
+            
+            // 检查元素是否在视口中
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText;
+                        const increment = target / speed;
+                        
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(() => {
+                                counter.innerText = Math.ceil(count + increment);
+                            }, 1);
+                        } else {
+                            counter.innerText = target;
+                            observer.unobserve(counter);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        });
+        
+        // 订阅表单处理
+        const subscribeForm = document.getElementById('subscribe-form');
+        const subscribeMessage = document.getElementById('subscribe-message');
+        
+        subscribeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 模拟表单提交
+            const emailInput = subscribeForm.querySelector('input[type="email"]');
+            const email = emailInput.value.trim();
+            
+            if (email && validateEmail(email)) {
+                subscribeMessage.textContent = '订阅成功！感谢您的关注。';
+                subscribeMessage.classList.add('text-green-200');
+                subscribeMessage.classList.remove('text-red-200', 'hidden');
+                
+                // 清空输入
+                emailInput.value = '';
+                
+                // 3秒后隐藏消息
+                setTimeout(() => {
+                    subscribeMessage.classList.add('hidden');
+                }, 3000);
+            } else {
+                subscribeMessage.textContent = '请输入有效的邮箱地址。';
+                subscribeMessage.classList.add('text-red-200');
+                subscribeMessage.classList.remove('text-green-200', 'hidden');
+            }
+        });
+        
+        // 邮箱验证函数
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // 图片懒加载和淡入效果
+        document.addEventListener("DOMContentLoaded", function() {
+            const lazyImages = document.querySelectorAll("img");
+            
+            if ("IntersectionObserver" in window) {
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const image = entry.target;
+                            image.classList.add('fade-in');
+                            imageObserver.unobserve(image);
+                        }
+                    });
+                });
+                
+                lazyImages.forEach(image => {
+                    imageObserver.observe(image);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
